@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Vedabharatheeyam — Resonant Tradition Design System
+   All colors MUST be HSL. */
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 38 50% 97%;          /* sand */
+    --foreground: 22 50% 7%;            /* earth */
+
+    --card: 0 0% 100%;
+    --card-foreground: 22 50% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 22 50% 7%;
+
+    --primary: 4 73% 25%;               /* kumkum */
+    --primary-foreground: 38 50% 97%;
+
+    --secondary: 38 40% 92%;
+    --secondary-foreground: 22 50% 7%;
+
+    --muted: 38 30% 90%;
+    --muted-foreground: 22 15% 35%;
+
+    --accent: 22 100% 54%;              /* saffron */
+    --accent-foreground: 0 0% 100%;
+
+    --gold: 39 49% 56%;                 /* ceremonial gold */
+    --gold-foreground: 22 50% 7%;
+
+    --sand: 38 50% 97%;
+    --kumkum: 4 73% 25%;
+    --saffron: 22 100% 54%;
+    --earth: 22 50% 7%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 50% 97%;
+
+    --border: 4 30% 88%;
+    --input: 4 30% 88%;
+    --ring: 22 100% 54%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-saffron: linear-gradient(135deg, hsl(22 100% 54%) 0%, hsl(15 85% 45%) 100%);
+    --gradient-kumkum: linear-gradient(180deg, hsl(4 73% 25%) 0%, hsl(4 60% 18%) 100%);
+    --gradient-glow: radial-gradient(circle at center, hsl(22 100% 54% / 0.18) 0%, transparent 65%);
+    --gradient-sand: linear-gradient(180deg, hsl(38 50% 97%) 0%, hsl(38 40% 93%) 100%);
+
+    /* Shadows */
+    --shadow-saffron: 0 20px 50px -15px hsl(22 100% 54% / 0.35);
+    --shadow-kumkum: 0 20px 50px -15px hsl(4 73% 25% / 0.4);
+    --shadow-soft: 0 8px 32px -8px hsl(22 50% 7% / 0.12);
+
+    /* Motion */
+    --ease-sacred: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --sidebar-background: 38 50% 97%;
+    --sidebar-foreground: 22 50% 7%;
+    --sidebar-primary: 4 73% 25%;
+    --sidebar-primary-foreground: 38 50% 97%;
+    --sidebar-accent: 38 40% 92%;
+    --sidebar-accent-foreground: 22 50% 7%;
+    --sidebar-border: 4 30% 88%;
+    --sidebar-ring: 22 100% 54%;
+  }
+
+  .dark {
+    --background: 22 50% 5%;
+    --foreground: 38 50% 97%;
+    --card: 22 40% 8%;
+    --card-foreground: 38 50% 97%;
+    --popover: 22 40% 8%;
+    --popover-foreground: 38 50% 97%;
+    --primary: 22 100% 54%;
+    --primary-foreground: 22 50% 5%;
+    --secondary: 22 30% 14%;
+    --secondary-foreground: 38 50% 97%;
+    --muted: 22 30% 14%;
+    --muted-foreground: 38 20% 70%;
+    --accent: 22 100% 54%;
+    --accent-foreground: 22 50% 5%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 50% 97%;
+    --border: 22 30% 18%;
+    --input: 22 30% 18%;
+    --ring: 22 100% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+  .font-sans {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  .bg-gradient-saffron { background: var(--gradient-saffron); }
+  .bg-gradient-kumkum { background: var(--gradient-kumkum); }
+  .bg-gradient-glow { background: var(--gradient-glow); }
+  .bg-gradient-sand { background: var(--gradient-sand); }
+  .shadow-saffron { box-shadow: var(--shadow-saffron); }
+  .shadow-kumkum { box-shadow: var(--shadow-kumkum); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .ease-sacred { transition-timing-function: var(--ease-sacred); }
+}
